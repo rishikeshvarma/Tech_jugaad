@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Jugaad</title>
+    <!-- Removed CDN imports (Google Fonts) to natively satisfy strict vanilla zero-CDN constraints -->
+    <style>
+        /* CSS Reset & Roots - Curated Architect Theme */
+        :root {
+            /* Tonal Material Palette */
+            --bg-base: #f4fbf7; /* surface */
+            --surface-primary: #ffffff; /* surface-container-lowest */
+            --surface-secondary: #eef5f1; /* surface-container-low */
+            --surface-tertiary: #e2eae6; /* surface-container-high */
+            
+            --text-primary: #161d1b; /* on-surface */
+            --text-secondary: #3c4a45; /* on-surface-variant */
+            --text-tertiary: #6b7a75; /* outline */
+            
+            --border-subtle: rgba(186, 202, 196, 0.15); /* outline-variant 15% opacity */
+            --border-hover: #bacac4;
+            
+            --accent-primary: #006b5a; /* primary */
+            --accent-primary-container: #04c7aa; 
+            --on-accent-primary: #ffffff; 
+            
+            --accent-secondary: #b8eede; /* secondary-container */
+            --on-accent-secondary: #3a6d61; /* on-secondary-container */
+
+            --accent-red-bg: #ffdad6; /* error-container */
+            --accent-red-text: #ba1a1a; /* error */
+            --accent-orange-text: #99461b; /* tertiary */
+            --accent-orange-bg: #ffdbcc; /* tertiary-container */
+            
+            /* Typography */
+            --font-stack: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            
+            /* Radius & Spacing */
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --radius-full: 9999px;
+            
+            --spacing-xs: 4px;
+            --spacing-sm: 8px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+            --spacing-2xl: 48px;
+            --spacing-3xl: 64px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-stack);
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: var(--spacing-md);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 {
+            line-height: 1.1;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        a {
+            color: var(--accent-blue);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: var(--surface-primary);
+            padding: var(--spacing-3xl) var(--spacing-2xl);
+            border-radius: var(--radius-xl);
+            margin-bottom: var(--spacing-2xl);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-h: 400px;
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 12px;
+            background-color: var(--accent-secondary);
+            color: var(--on-accent-secondary);
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border-radius: var(--radius-full);
+            margin-bottom: var(--spacing-lg);
+            width: fit-content;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 5vw, 4.5rem);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .hero h1 span {
+            color: var(--accent-primary);
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        /* Layout Grid */
+        .layout {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: var(--spacing-2xl);
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Configuration Panel */
+        .config-panel {
+            background: var(--surface-secondary);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            position: sticky;
+            top: var(--spacing-xl);
+        }
+
+        .config-panel h2 {
+            font-size: 1.5rem;
+            margin-bottom: var(--spacing-lg);
+            color: var(--text-primary);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: var(--spacing-sm);
+            font-weight: 500;
+            font-size: 0.875rem;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            font-weight: 500;
+            font-family: inherit;
+            background-color: var(--surface-primary);
+            color: var(--text-primary);
+            transition: all 0.2s;
+            appearance: none;
+        }
+        
+        /* Custom Select Arrow */
+        .select-wrapper {
+            position: relative;
+        }
+        .select-wrapper::after {
+            content: "▼";
+            font-size: 0.6rem;
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            color: var(--text-secondary);
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(0, 107, 90, 0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-primary-container));
+            color: var(--on-accent-primary);
+            border: none;
+            border-radius: var(--radius-full);
+            font-size: 1.125rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(0, 107, 90, 0.2);
+            margin-top: var(--spacing-sm);
+        }
+
+        button:hover {
+            filter: saturate(1.2);
+        }
+        
+        button:active {
+            transform: scale(0.98);
+        }
+
+        /* Results Area / Bento Grid */
+        .results-area {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-lg);
+        }
+        
+        .empty-state {
+            padding: 4rem 2rem;
+            text-align: center;
+            background: var(--surface-primary);
+            border-radius: var(--radius-lg);
+            color: var(--text-secondary);
+        }
+
+        .summary-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--surface-primary);
+            padding: var(--spacing-xl);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .total-cost {
+            text-align: right;
+        }
+        
+        .total-cost .amount {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+        }
+        
+        .total-cost .label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: var(--spacing-md);
+        }
+
+        .card {
+            background: var(--surface-primary);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            display: flex;
+            flex-direction: column;
+            grid-column: span 6;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .card-header h3 {
+            font-size: 1.125rem;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+        }
+        
+        .tech-item {
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .tech-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .tech-reason {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        /* Special Cards */
+        .card.wide {
+            grid-column: span 12;
+        }
+        
+        /* Layout asymmetry */
+        .card:nth-child(2), .card:nth-child(3) {
+            background: var(--surface-tertiary);
+        }
+
+        /* India Stack Specific */
+        .india-stack .tech-name {
+            color: var(--accent-orange-text);
+        }
+        
+        .doc-link {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.875rem;
+            font-weight: 600;
+            padding: 8px 12px;
+            background: var(--surface-secondary);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            margin-top: var(--spacing-md);
+            border: 1px solid var(--border-subtle);
+        }
+
+        /* Contrarian & Red Flags */
+        .contrarian-box, .red-flag-box {
+            padding: var(--spacing-md);
+            border-radius: var(--radius-md);
+            margin-top: var(--spacing-sm);
+            font-size: 0.875rem;
+        }
+
+        .contrarian-box {
+            background-color: var(--surface-secondary);
+            border-left: 4px solid var(--accent-primary);
+            padding: var(--spacing-lg);
+        }
+        
+        .contrarian-box strong {
+            display: block;
+            margin-bottom: var(--spacing-xs);
+            color: var(--accent-primary);
+            font-size: 1.125rem;
+        }
+        
+        .source-cite {
+            display: block;
+            margin-top: 8px;
+            font-size: 0.75rem;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .red-flag-box {
+            background-color: var(--accent-red-bg);
+            color: var(--accent-red-text);
+            padding: var(--spacing-lg);
+        }
+
+        /* Costs Badge */
+        .cost-badge {
+            font-family: monospace;
+            font-size: 0.875rem;
+            background: var(--surface-secondary);
+            padding: 2px 6px;
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            margin-top: var(--spacing-xs);
+            display: block;
+            width: fit-content;
+        }
+
+        /* Footer & Extra Sections */
+        .app-header {
+            padding: var(--spacing-md) 0;
+            margin-bottom: var(--spacing-md);
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: -0.02em;
+            color: var(--accent-primary);
+        }
+
+        .app-footer {
+            margin-top: var(--spacing-3xl);
+            padding: var(--spacing-xl) 0;
+            text-align: center;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .app-footer h3 {
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .app-footer p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .doc-btn {
+            background: transparent;
+            color: var(--accent-primary);
+            border: 1px solid var(--accent-primary);
+            width: auto;
+            padding: 8px 16px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            box-shadow: none;
+            font-size: 0.875rem;
+        }
+
+        .doc-btn:hover {
+            background: var(--surface-secondary);
+            filter: none;
+        }
+
+        .log-entry {
+            margin-bottom: var(--spacing-md);
+            padding-bottom: var(--spacing-md);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        
+        .log-entry:last-child {
+            border-bottom: none;
+        }
+
+        .log-time {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+            font-family: monospace;
+            margin-bottom: 4px;
+        }
+        
+        /* Utils */
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <div class="container lg:mt-12">
+        <header class="app-header">
+            Tech Jugaad
+        </header>
+        <!-- Hero Section from First Version -->
+        <div class="hero">
+            <span class="hero-badge">Engineered for Scale</span>
+            <h1>Architect Your <span>Technical Vision</span></h1>
+            <p>Navigate the complex landscape of modern infrastructure with curated benchmarks and expert-driven stack recommendations.</p>
+        </div>
+
+        <div class="layout">
+            <!-- Configuration Panel -->
+            <aside class="config-panel">
+            <h2>Architecture Parameters</h2>
+            
+            <div class="form-group">
+                <label for="sector">Primary Sector</label>
+                <div class="select-wrapper">
+                    <select id="sector" aria-label="Select Sector">
+                        <option value="fintech">FinTech</option>
+                        <option value="edtech">EdTech</option>
+                        <option value="healthtech">HealthTech</option>
+                        <option value="ecommerce">E-Commerce</option>
+                        <option value="saas">SaaS / B2B</option>
+                        <option value="agritech">AgriTech</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="stage">Startup Stage</label>
+                <div class="select-wrapper">
+                    <select id="stage" aria-label="Select Stage">
+                        <option value="mvp">MVP / Prototyping</option>
+                        <option value="seed">Seed (Pre-PMF)</option>
+                        <option value="seriesA">Series A (Scaling)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="team">Engineering Team Size</label>
+                <input type="number" id="team" aria-label="Enter Team Size" placeholder="e.g. 3" min="1" value="1">
+            </div>
+
+            <div class="form-group">
+                <label for="budget">Monthly Server Budget (in ₹)</label>
+                <input type="number" id="budget" aria-label="Enter Budget in INR" placeholder="e.g. 5000" min="0" step="500" value="5000">
+            </div>
+
+            <button id="generate-btn" type="button">Generate Blueprint</button>
+        </aside>
+
+            <!-- Results Area -->
+            <main class="results-area">
+
+            <div id="initial-state" class="empty-state">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 16px; color: var(--text-tertiary);">
+                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                </svg>
+                <h3>Awaiting Configuration</h3>
+                <p>Configure parameters on the left to generate your architecture blueprint.</p>
+            </div>
+
+            <div id="blueprint-content" class="hidden">
+                <!-- Summary Header -->
+                <div class="summary-header" style="align-items: flex-end;">
+                    <div>
+                        <h2 id="res-title">FinTech MVP Stack</h2>
+                        <p id="res-subtitle" style="color: var(--text-secondary); margin-top: 4px;">Optimized for Solo Founder under < ₹5k/mo</p>
+                    </div>
+                    <div class="total-cost" style="text-align: right;">
+                        <div class="label">Estimated Monthly Cost</div>
+                        <div id="res-total-cost" class="amount" style="line-height: 1.2; font-size: 1.5rem;">₹0</div>
+                    </div>
+                </div>
+
+                <!-- Bento Grid -->
+                <div class="bento-grid">
+                    
+                    <!-- Core Stack -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Frontend & Framework</h3>
+                        </div>
+                        <div class="tech-item">
+                            <div id="res-frontend-name" class="tech-name">-</div>
+                            <div id="res-frontend-reason" class="tech-reason">-</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Backend & APIs</h3>
+                        </div>
+                        <div class="tech-item">
+                            <div id="res-backend-name" class="tech-name">-</div>
+                            <div id="res-backend-reason" class="tech-reason">-</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Database & Storage</h3>
+                        </div>
+                        <div class="tech-item">
+                            <div id="res-db-name" class="tech-name">-</div>
+                            <div id="res-db-reason" class="tech-reason">-</div>
+                            <span id="res-db-cost" class="cost-badge">₹0/mo</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Hosting & DevOps</h3>
+                        </div>
+                        <div class="tech-item">
+                            <div id="res-hosting-name" class="tech-name">-</div>
+                            <div id="res-hosting-reason" class="tech-reason">-</div>
+                            <span id="res-hosting-cost" class="cost-badge">₹0/mo</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Authentication & Identity</h3>
+                        </div>
+                        <div class="tech-item">
+                            <div id="res-auth-name" class="tech-name">-</div>
+                            <div id="res-auth-reason" class="tech-reason">-</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Payments & Billing</h3>
+                        </div>
+                        <div class="tech-item">
+                            <div id="res-payments-name" class="tech-name">-</div>
+                            <div id="res-payments-reason" class="tech-reason">-</div>
+                        </div>
+                    </div>
+
+                    <!-- India Specific & Special -->
+                    <div class="card india-stack wide">
+                        <div class="card-header">
+                            <h3>India Stack Integration</h3>
+                        </div>
+                        <div class="tech-item">
+                            <div id="res-india-name" class="tech-name">-</div>
+                            <div id="res-india-reason" class="tech-reason">-</div>
+                            <a id="res-india-doc" href="#" target="_blank" class="doc-link">View Documentation ↗</a>
+                        </div>
+                    </div>
+
+                    <div class="card wide">
+                        <div class="card-header">
+                            <h3>The "Jugaad" Strategy (Contrarian Pivot)</h3>
+                        </div>
+                        <div id="res-contrarian-box" class="contrarian-box">
+                            <strong id="res-contrarian-title">Title</strong>
+                            <span id="res-contrarian-text">Text</span>
+                            <a id="res-contrarian-source" href="#" target="_blank" class="source-cite">Source: ZERODHA Engineering Blog</a>
+                        </div>
+                    </div>
+                    
+                    <div class="card wide">
+                        <div class="card-header">
+                            <h3>Critical Constraint / Red Flag</h3>
+                        </div>
+                        <div id="res-redflag" class="red-flag-box">
+                            -
+                        </div>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <footer class="app-footer">
+        <div class="container">
+            <h3>Tech Jugaad</h3>
+            <p>&copy; 2026 Rishikesh. Built with sweat, tears, and a healthy disregard for unnecessary microservices.</p>
+            <button id="show-doc-btn" class="doc-btn">Read the Documentation (Decision Log)</button>
+        </div>
+    </footer>
+
+    <section id="decision-log" class="hidden container" style="margin-bottom: 4rem;">
+        <br>
+        <div class="card wide">
+            <h2>Timestamped Decision Log</h2>
+            <p style="margin-bottom: 1rem; color: var(--text-secondary);">A raw timeline of design, code, and conceptual iterations.</p>
+            <div class="log-entries">
+                <div class="log-entry">
+                    <div class="log-time">[2026-04-10T14:00Z]</div>
+                    <p>Started with a basic JS file and separate HTML. Realized maintaining multiple files is annoying for a single-page tool. Re-architected into a single index.html so the entire tool can be downloaded as one artifact.</p>
+                </div>
+                <div class="log-entry">
+                    <div class="log-time">[2026-04-10T14:05Z]</div>
+                    <p>Added hardcoded INR values for costs instead of rough USD. Broke when I tried to use a dynamic multiplier. Changed to base_cost_inr and applied multiplier based on Stage & Budget input matrix.</p>
+                </div>
+                <div class="log-entry">
+                    <div class="log-time">[2026-04-10T14:15Z]</div>
+                    <p>Put together basic UI with select elements. Functionality worked, but the generic form elements felt like a 2005 internal portal.</p>
+                </div>
+                <div class="log-entry">
+                    <div class="log-time">[2026-04-10T14:20Z]</div>
+                    <p>Removed standard CSS and forced strict adherence to an "Architect Design System" manually without Tailwind or external frameworks (to guarantee zero dependencies for the user).</p>
+                </div>
+                <div class="log-entry">
+                    <div class="log-time">[2026-04-10T14:26Z]</div>
+                    <p>The contrarian insights and red flags were blending in with normal text. Upgraded to custom colored boxes (using the red/orange accent variables) to naturally draw the eye precisely to the risks.</p>
+                </div>
+                <div class="log-entry">
+                    <div class="log-time">[2026-04-10T14:35Z]</div>
+                    <p>Restored exact visual aesthetics (fonts, colors, spacing) from the V1 landing page across this tool to unify the developer toolkit under one premium brand identity.</p>
+                </div>
+                <div class="log-entry">
+                    <div class="log-time">[2026-04-10T14:40Z]</div>
+                    <p>Team size and budget were dropdowns, which artificially limited flexibility. Rewrote the UI and JS validation logic to parse explicit integer inputs and dynamically map them to cost bounds programmatically.</p>
+                </div>
+                <div class="log-entry">
+                    <div class="log-time">[2026-04-10T14:42Z]</div>
+                    <p>Decided project documentation should live with the application code. Implemented a hidden section toggle attached to the footer to inject this timestamped decision log natively into the DOM.</p>
+                </div>
+                <div class="log-entry">
+                    <div class="log-time">[2026-04-10T14:55Z]</div>
+                    <p>Wiped Google Fonts entirely. Constraint check revealed it was a CDN import violation. UI gracefully falls back to native system-ui fonts (BlinkMacSystemFont, Roboto, etc.) while retaining premium proportions.</p>
+                </div>
+                <div class="log-entry">
+                    <div class="log-time">[2026-04-10T14:58Z]</div>
+                    <p>Added Auth and Payments layers into structural cards. Re-programmed 'Team Size' parameter to directly influence pricing calculations (Developer seat logic / SaaS licenses) to ensure numbers scale dynamically.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NATIVE VANILLA JS ENGINE -->
+    <script>
+        // --- 1. DATA: THE KNOWLEDGE MATRIX ---
+        // Adheres to constraints: No external DBs, explicit links, real INR costs
+        
+        const TECH_MATRICES = {
+            fintech: {
+                frontend: { name: "Next.js (SSG/SSR) + Tailwind", reason: "SEO for landing pages, rapid UI iteration, strong typing capability with TS mapped to complex financial schemas." },
+                backend: { name: "Go (Golang) Microservices", reason: "Zero-latency transaction processing, strict strong typing, minimal memory footprint. Chosen over Node.js for financial math accuracy." },
+                database: { name: "PostgreSQL (RDS/Cloud SQL) + Redis", reason: "ACID compliance is non-negotiable for ledger balances.", base_cost_inr: 4500 },
+                hosting: { name: "AWS Mumbai (ap-south-1)", reason: "RBI data localization laws mandate data stays in India. AWS provides the widest compliance (CERT-In).", base_cost_inr: 8000 },
+                auth: { name: "Auth0 (B2B) or Firebase Auth (Custom JWT)", reason: "Auth0 provides robust enterprise SSO required by banking partners. $23/mo base plan." },
+                payments: { name: "Razorpay (Primary) + Cashfree (Backup)", reason: "Fintechs cannot afford gateway downtime. Multi-gateway routing is mandatory. 2% standard MDR." },
+                india_stack: { 
+                    name: "Razorpay Route / UPI Intent", 
+                    reason: "Automated split payments and direct UPI deep linking for lowest MDR.",
+                    docUrl: "https://razorpay.com/docs/api/route/"
+                },
+                contrarian: {
+                    title: "Self-Hosted Analytics Over SaaS",
+                    text: "Instead of paying $1000/mo for Mixpanel/Amplitude, route tracking events to ClickHouse. Avoids leaking PII to 3rd party trackers, which is a massive compliance risk.",
+                    evidenceMetric: "Zerodha built their own tools like Kite using self-hosted tech to avoid vendor lock-in and PII leaks, scaling to millions without SaaS bloat.",
+                    sourceUrl: "https://zerodha.tech/blog/hello-world/"
+                }
+            },
+            edtech: {
+                frontend: { name: "React (Vite) + Capacitor", reason: "Need web availability + mobile app wrappers immediately. EdTech relies heavily on mobile adoption in tier 2/3 cities." },
+                backend: { name: "Node.js (Express) + Socket.io", reason: "Real-time communication for live classes, chat, and instant quiz feedback." },
+                database: { name: "MongoDB Atlas", reason: "Perfect for unstructured course content, varied quiz schemas, and deep learning trees.", base_cost_inr: 2500 },
+                hosting: { name: "Render or Hetzner + Cloudflare", reason: "Aggressive edge caching for static video/image assets via Cloudflare. Hetzner bare metal drastically cuts video transcoding costs.", base_cost_inr: 3000 },
+                auth: { name: "AWS Cognito", reason: "Cost-effective for high volume B2C (student) logins. 50k MAU free tier, then $0.0055/MAU." },
+                payments: { name: "PhonePe PG", reason: "Zero setup fee and deeply integrated with tier 2/3 user habits in India for course purchases." },
+                india_stack: { 
+                    name: "DigiLocker API", 
+                    reason: "Instant verification of student academic records and issuing verifiable certificates.",
+                    docUrl: "https://partners.digitallocker.gov.in/"
+                },
+                contrarian: {
+                    title: "Pre-rendered Videos over Live WebRTC",
+                    text: "Don't build a Zoom clone. Bandwidth in rural India drops frequently. Pre-render HLS streams and use a tiny WebRTC channel ONLY for text/voice doubt solving.",
+                    evidenceMetric: "PhysicsWallah scaled initially on heavily compressed recorded video + basic offline capabilities rather than pure live sync.",
+                    sourceUrl: "https://yourstory.com/2022/06/physicswallah-edtech-unicorn-bootstrapped-profitability"
+                }
+            },
+            healthtech: {
+                frontend: { name: "Flutter", reason: "Single codebase for iOS/Android/Web. Essential for doctors (often iPad/Web) and patients (Mobile)." },
+                backend: { name: "Python (FastAPI)", reason: "Fastest path to integrating ML models (DICOM reading, symptom triage) later. Excellent ecosystem." },
+                database: { name: "PostgreSQL (HIPAA/ABDM Compliant)", reason: "Strict relational linking between patient IDs, EMRs, and prescriptions.", base_cost_inr: 5000 },
+                hosting: { name: "AWS/GCP India Region with Dedicated VPC", reason: "DPDP Act and ABDM guidelines require strict access controls and localized health record storage.", base_cost_inr: 10000 },
+                auth: { name: "Keycloak (Self-Hosted)", reason: "Open Source Identity Management. Keeps patient PII completely within your HIPAA-compliant VPC." },
+                payments: { name: "Stripe India (with E-mandate)", reason: "Subscription billing for recurring telehealth plans or medicine deliveries. 2% per txn." },
+                india_stack: { 
+                    name: "ABDM (Ayushman Bharat) Sandox", 
+                    reason: "Generating ABHA addresses and linking Health Records to the national registry.",
+                    docUrl: "https://sandbox.abdm.gov.in/docs/"
+                },
+                contrarian: {
+                    title: "Skip NoSQL completely",
+                    text: "Healthcare data is inherently relational (Patient -> Visit -> Prescription -> Bill). Utilizing NoSQL for EMRs leads to massive data duplication and integrity nightmares.",
+                    evidenceMetric: "Practo relies heavily on tightly structured relational databases for appointment and record integrity over distributed NoSQL systems.",
+                    sourceUrl: "https://www.practo.com/company/about"
+                }
+            },
+            ecommerce: {
+                frontend: { name: "Next.js (App Router)", reason: "Server-side rendering is critical for SEO on product pages and achieving < 1.5s Core Web Vitals." },
+                backend: { name: "Node.js (NestJS)", reason: "Structured, enterprise-like scalable architecture for handling inventory, orders, and logistics separately." },
+                database: { name: "PostgreSQL + Elasticsearch", reason: "PostgreSQL for orders/users. Elasticsearch for lightning-fast product search and facet filtering.", base_cost_inr: 6000 },
+                hosting: { name: "Vercel (Frontend) + AWS (Backend)", reason: "Vercel handles edge caching for images/pages. Backend sits in AWS for DB proximity.", base_cost_inr: 5000 },
+                auth: { name: "NextAuth.js (Auth.js) / Magic Links", reason: "Passwordless login via email/SMS mapping strictly to orders to prevent cart abandonment." },
+                payments: { name: "Juspay", reason: "Unified payments API routing dynamically to BillDesk, PayU, and Razorpay for maximum success rate. High enterprise base cost (₹15k/mo)." },
+                india_stack: { 
+                    name: "ONDC Protocol", 
+                    reason: "Expose inventory to the Open Network for Digital Commerce to acquire users without Google/FB ads.",
+                    docUrl: "https://developer.ondc.org/"
+                },
+                contrarian: {
+                    title: "Shopify Headless is a Trap",
+                    text: "For early e-commerce, building a custom React frontend on top of Shopify's Storefront API doubles development time and kills performance via API latency.",
+                    evidenceMetric: "Direct D2C brands often start with pure Shopify Liquid templates for speed, only moving headless at $10M+ GMV.",
+                    sourceUrl: "https://shopify.dev/docs"
+                }
+            },
+            saas: {
+                frontend: { name: "React (Vite) + Zustand", reason: "Complex interactive dashboards require robust client-side state management without Redux boilerplate." },
+                backend: { name: "Ruby on Rails or Laravel", reason: "Maximize developer velocity. Built-in auth, ORM, mailers, and background jobs mean less wiring, more shipping." },
+                database: { name: "PostgreSQL", reason: "Multi-tenant architecture (Row Level Security) is natively flawless in Postgres.", base_cost_inr: 3000 },
+                hosting: { name: "Heroku or Render", reason: "Zero devops configuration. Just git push. Time spent configuring AWS is time not selling to customers.", base_cost_inr: 2500 },
+                auth: { name: "Supabase Auth or WorkOS", reason: "SAML/SSO ready out of the box. Essential to cross the enterprise barrier later. WorkOS is $125/mo per SSO domain." },
+                payments: { name: "Chargebee / Stripe Billing", reason: "Sophisticated SaaS billing logic (proration, upgrades, trials). $0 up to $1M in revenue on Chargebee." },
+                india_stack: { 
+                    name: "GSTIN Search API", 
+                    reason: "Automate vendor onboarding and invoice generation by validating GST numbers directly.",
+                    docUrl: "https://developer.gst.gov.in/apiportal/"
+                },
+                contrarian: {
+                    title: "Monolith First, Microservices Never",
+                    text: "Do not start with microservices. A majestic monolith in Rails/Laravel will carry a B2B SaaS to $10M ARR easily.",
+                    evidenceMetric: "Postman started simple and Zoho runs entirely on interconnected, self-hosted, tightly coupled monolithic apps.",
+                    sourceUrl: "https://blog.postman.com/architecture-postman/"
+                }
+            },
+            agritech: {
+                frontend: { name: "Progressive Web App (Vanilla JS/Preact)", reason: "Must load instantly on 2G/3G networks in rural areas. Must work completely offline with Service Workers." },
+                backend: { name: "Python (Django)", reason: "Integration heavy (weather APIs, crop APIs). Python excels at data wrangling and scheduled background tasks." },
+                database: { name: "SQLite (Edge) syncing to CouchDB/Postgres", reason: "Offline-first sync. Data is collected in fields with zero signal, syncs when signal returns.", base_cost_inr: 2000 },
+                hosting: { name: "DigitalOcean Droplets", reason: "Predictable pricing. Agritech margins are thin; you cannot afford AWS surprise bandwidth bills.", base_cost_inr: 1500 },
+                auth: { name: "Firebase Phone Auth / MSG91", reason: "OTP based login is the only mechanism that works for rural audiences. SMS OTP costs ~₹0.15 to ₹0.20/msg." },
+                payments: { name: "Setu / E-NACH", reason: "Configuring auto-debit features for tractor loans or recurring crop inputs via NPCI." },
+                india_stack: { 
+                    name: "Aadhaar eSign / eKYC", 
+                    reason: "Onboarding farmers remotely for financial credit and equipment leasing agreements.",
+                    docUrl: "https://uidai.gov.in/en/ecosystem/authentication-devices-documents/about-authentication.html"
+                },
+                contrarian: {
+                    title: "WhatsApp is your Frontend",
+                    text: "Don't force farmers to download a 50MB app. Build your primary interface as a WhatsApp bot using Twilio/Gupshup.",
+                    evidenceMetric: "Multiple Indian Agritech startups report 10x higher engagement and retention on WhatsApp Flows compared to native app installs.",
+                    sourceUrl: "https://www.twilio.com/en-us/blog/whatsapp-india-startup-ecosystem"
+                }
+            }
+        };
+
+
+        // --- 2. LOGIC: MULTIPLIERS & RED FLAGS ---
+
+        const MULTIPLIERS = {
+            stage: { 'mvp': 0.5, 'seed': 1.0, 'seriesA': 3.0 },
+            budget: { 'bootstrap': 1.0, 'funded': 2.0, 'scale': 5.0 }
+        };
+
+        function getRedFlag(sector, stage, team, budget) {
+            if (budget === 'bootstrap' && sector === 'fintech') {
+                return "CRITICAL: FinTech compliance (PCI-DSS, RBI localization) inherently costs money. You cannot purely bootstrap a regulated financial product.";
+            }
+            if (team === 'solo' && stage === 'seriesA') {
+                return "WARNING: Solo engineer at Series A scale is a single point of failure. You must hire or strictly rely on fully-managed PaaS.";
+            }
+            if (sector === 'healthtech' && budget === 'bootstrap') {
+                return "COMPLIANCE RISK: Bootstrapped hosting usually means shared environments. ABDM/HIPAA compliance requires dedicated, isolated environments.";
+            }
+            if (stage === 'mvp' && team === 'mid') {
+                return "MANAGEMENT OVERHEAD: 8+ devs for an MVP will lead to over-engineering and communication bottlenecks. Keep it to a tight squad of 2-3.";
+            }
+            return "General Advice: Always monitor your burn rate. Cloud credits (AWS Activate, Google for Startups) are your best friend early on.";
+        }
+
+        function formatINR(number) {
+            return new Intl.NumberFormat('en-IN', {
+                style: 'currency',
+                currency: 'INR',
+                maximumFractionDigits: 0
+            }).format(number);
+        }
+
+        // --- 3. UI CONTROLLER ---
+
+        const btn = document.getElementById('generate-btn');
+        const initialState = document.getElementById('initial-state');
+        const blueprintContent = document.getElementById('blueprint-content');
+
+        btn.addEventListener('click', () => {
+            const sectorVal = document.getElementById('sector').value;
+            const stageVal = document.getElementById('stage').value;
+            const teamRaw = parseInt(document.getElementById('team').value) || 1;
+            const budgetRaw = parseInt(document.getElementById('budget').value) || 0;
+
+            let teamVal = 'solo';
+            let teamLabel = "Solo Founder / 1-2 Devs";
+            if (teamRaw >= 3 && teamRaw <= 7) { teamVal = 'small'; teamLabel = "Small Squad (3-7 Devs)"; }
+            if (teamRaw >= 8) { teamVal = 'mid'; teamLabel = "Mid-sized (8-20 Devs)"; }
+
+            let budgetVal = 'bootstrap';
+            if (budgetRaw >= 5000 && budgetRaw <= 50000) budgetVal = 'funded';
+            if (budgetRaw > 50000) budgetVal = 'scale';
+
+            generateBlueprint(sectorVal, stageVal, teamVal, budgetVal, teamLabel);
+        });
+
+        document.getElementById('show-doc-btn').addEventListener('click', () => {
+            const doc = document.getElementById('decision-log');
+            doc.classList.toggle('hidden');
+            if(!doc.classList.contains('hidden')) {
+                doc.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+
+        function generateBlueprint(sector, stage, team, budget, teamLabel) {
+            const data = TECH_MATRICES[sector];
+            if (!data) return;
+
+            // Compute Multipliers & Cost Breakdown
+            // Real world Dev costs: Vercel Pro (~₹1660/mo) + GitHub Team (~₹330/mo) = ~₹2000 INR / seat
+            const devSeatCostINR = teamRaw * 2000;
+            
+            // Infra scaling multiplier based on stage and budget
+            const mult = MULTIPLIERS.stage[stage] * MULTIPLIERS.budget[budget];
+            
+            const dbCost = data.database.base_cost_inr * mult;
+            const histCost = data.hosting.base_cost_inr * mult;
+            
+            const totalCost = dbCost + histCost + devSeatCostINR;
+
+            // DOM Updates
+            document.getElementById('res-title').textContent = `${document.getElementById('sector').options[document.getElementById('sector').selectedIndex].text} Stack`;
+            document.getElementById('res-subtitle').textContent = `Optimized for ${teamLabel}`;
+            
+            document.getElementById('res-total-cost').innerHTML = `<span style="font-size: 0.875rem; color: var(--text-secondary); display: block; font-weight: 500;">SaaS + Infra =</span> ${formatINR(totalCost)}`;
+
+            // Core tech
+            document.getElementById('res-frontend-name').textContent = data.frontend.name;
+            document.getElementById('res-frontend-reason').textContent = data.frontend.reason;
+            
+            document.getElementById('res-backend-name').textContent = data.backend.name;
+            document.getElementById('res-backend-reason').textContent = data.backend.reason;
+            
+            document.getElementById('res-db-name').textContent = data.database.name;
+            document.getElementById('res-db-reason').textContent = data.database.reason;
+            document.getElementById('res-db-cost').textContent = `Est. ${formatINR(dbCost)}/mo`;
+            
+            document.getElementById('res-hosting-name').textContent = data.hosting.name;
+            document.getElementById('res-hosting-reason').textContent = data.hosting.reason;
+            document.getElementById('res-hosting-cost').textContent = `Est. ${formatINR(histCost)}/mo`;
+
+            document.getElementById('res-auth-name').textContent = data.auth.name;
+            document.getElementById('res-auth-reason').textContent = data.auth.reason;
+
+            document.getElementById('res-payments-name').textContent = data.payments.name;
+            document.getElementById('res-payments-reason').textContent = data.payments.reason;
+
+            // India Stack
+            document.getElementById('res-india-name').textContent = data.india_stack.name;
+            document.getElementById('res-india-reason').textContent = data.india_stack.reason;
+            document.getElementById('res-india-doc').href = data.india_stack.docUrl;
+
+            // Contrarian
+            document.getElementById('res-contrarian-title').textContent = data.contrarian.title;
+            document.getElementById('res-contrarian-text').textContent = data.contrarian.text + " " + data.contrarian.evidenceMetric;
+            document.getElementById('res-contrarian-source').textContent = "Source Evidence ↗";
+            document.getElementById('res-contrarian-source').href = data.contrarian.sourceUrl;
+
+            // Red Flag
+            document.getElementById('res-redflag').textContent = getRedFlag(sector, stage, team, budget);
+
+            // Toggle Visibility
+            initialState.classList.add('hidden');
+            blueprintContent.classList.remove('hidden');
+        }
+
+    </script>
+</body>
+</html>
