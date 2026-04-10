@@ -474,7 +474,8 @@
             <div class="form-group">
                 <label for="sector">Primary Sector</label>
                 <div class="select-wrapper">
-                    <select id="sector" aria-label="Select Sector">
+                    <select id="sector" aria-label="Select Sector" required>
+                        <option value="" disabled selected>Select a Sector</option>
                         <option value="fintech">FinTech</option>
                         <option value="edtech">EdTech</option>
                         <option value="healthtech">HealthTech</option>
@@ -488,7 +489,8 @@
             <div class="form-group">
                 <label for="stage">Startup Stage</label>
                 <div class="select-wrapper">
-                    <select id="stage" aria-label="Select Stage">
+                    <select id="stage" aria-label="Select Stage" required>
+                        <option value="" disabled selected>Select Stage</option>
                         <option value="mvp">MVP / Prototyping</option>
                         <option value="seed">Seed (Pre-PMF)</option>
                         <option value="seriesA">Series A (Scaling)</option>
@@ -498,12 +500,12 @@
 
             <div class="form-group">
                 <label for="team">Engineering Team Size</label>
-                <input type="number" id="team" aria-label="Enter Team Size" placeholder="e.g. 3" min="1" value="1">
+                <input type="number" id="team" aria-label="Enter Team Size" placeholder="e.g. 3" min="1" required>
             </div>
 
             <div class="form-group">
                 <label for="budget">Monthly Server Budget (in ₹)</label>
-                <input type="number" id="budget" aria-label="Enter Budget in INR" placeholder="e.g. 5000" min="0" step="500" value="5000">
+                <input type="number" id="budget" aria-label="Enter Budget in INR" placeholder="e.g. 5000" min="0" step="500" required>
             </div>
 
             <button id="generate-btn" type="button">Generate Blueprint</button>
@@ -652,43 +654,51 @@
             <div class="log-entries">
                 <div class="log-entry">
                     <div class="log-time">[2026-04-10T14:00Z]</div>
-                    <p>Started with a basic JS file and separate HTML. Realized maintaining multiple files is annoying for a single-page tool. Re-architected into a single index.html so the entire tool can be downloaded as one artifact.</p>
+                    <p>I combined the separate HTML and Javascript files into one `index.html` file. Now it's much easier to download and use the tool because everything is in a single file.</p>
                 </div>
                 <div class="log-entry">
                     <div class="log-time">[2026-04-10T14:05Z]</div>
-                    <p>Added hardcoded INR values for costs instead of rough USD. Broke when I tried to use a dynamic multiplier. Changed to base_cost_inr and applied multiplier based on Stage & Budget input matrix.</p>
+                    <p>I changed the rough USD cost estimates to exact INR values. I also fixed some bugs with the dynamic math by adding a base cost metric. I then used multipliers based on the stage and budget to calculate the final cost.</p>
                 </div>
                 <div class="log-entry">
                     <div class="log-time">[2026-04-10T14:15Z]</div>
-                    <p>Put together basic UI with select elements. Functionality worked, but the generic form elements felt like a 2005 internal portal.</p>
+                    <p>I built the first basic UI using normal HTML select elements. After that, I updated the basic browser styles to make the design look more modern and easy to use.</p>
                 </div>
                 <div class="log-entry">
                     <div class="log-time">[2026-04-10T14:20Z]</div>
-                    <p>Removed standard CSS and forced strict adherence to an "Architect Design System" manually without Tailwind or external frameworks (to guarantee zero dependencies for the user).</p>
+                    <p>I removed the generic CSS code and manually made a custom design system. I did this instead of using Tailwind or other frameworks, so we can keep our rule of having exactly zero external dependencies.</p>
                 </div>
                 <div class="log-entry">
                     <div class="log-time">[2026-04-10T14:26Z]</div>
-                    <p>The contrarian insights and red flags were blending in with normal text. Upgraded to custom colored boxes (using the red/orange accent variables) to naturally draw the eye precisely to the risks.</p>
+                    <p>I made the "contrarian insights" and "red flag" warnings stand out more. I added custom background shading using our specific CSS variables so users easily notice the critical risks.</p>
                 </div>
                 <div class="log-entry">
                     <div class="log-time">[2026-04-10T14:35Z]</div>
-                    <p>Restored exact visual aesthetics (fonts, colors, spacing) from the V1 landing page across this tool to unify the developer toolkit under one premium brand identity.</p>
+                    <p>I updated the colors, fonts, and spacing to perfectly match our main landing page. This makes the whole toolkit feel like one connected brand.</p>
                 </div>
                 <div class="log-entry">
                     <div class="log-time">[2026-04-10T14:40Z]</div>
-                    <p>Team size and budget were dropdowns, which artificially limited flexibility. Rewrote the UI and JS validation logic to parse explicit integer inputs and dynamically map them to cost bounds programmatically.</p>
+                    <p>I changed the team size and budget from limited dropdown choices to normal number inputs. I updated the JavaScript logic to read these exact numbers and map them to the right cost levels.</p>
                 </div>
                 <div class="log-entry">
                     <div class="log-time">[2026-04-10T14:42Z]</div>
-                    <p>Decided project documentation should live with the application code. Implemented a hidden section toggle attached to the footer to inject this timestamped decision log natively into the DOM.</p>
+                    <p>I decided that all our documentation should live inside the code file itself. I added a hidden javascript toggle at the bottom that shows this timestamped decision log right on the page.</p>
                 </div>
                 <div class="log-entry">
                     <div class="log-time">[2026-04-10T14:55Z]</div>
-                    <p>Wiped Google Fonts entirely. Constraint check revealed it was a CDN import violation. UI gracefully falls back to native system-ui fonts (BlinkMacSystemFont, Roboto, etc.) while retaining premium proportions.</p>
+                    <p>I completely removed the Google Fonts API links because they violate our zero-CDN rule. Now the UI just uses the default system fonts, but it still looks good and keeps the right spacing.</p>
                 </div>
                 <div class="log-entry">
                     <div class="log-time">[2026-04-10T14:58Z]</div>
-                    <p>Added Auth and Payments layers into structural cards. Re-programmed 'Team Size' parameter to directly influence pricing calculations (Developer seat logic / SaaS licenses) to ensure numbers scale dynamically.</p>
+                    <p>I added new UI cards for Authentication and Payments. I also updated the team size math to clearly include the per-seat cost for developer licenses, which makes the cost calculations much more accurate.</p>
+                </div>
+                <div class="log-entry">
+                    <div class="log-time">[2026-04-10T20:48Z]</div>
+                    <p>I fixed a JavaScript scope issue where the `teamRaw` variable couldn't be reached inside the blueprint function. I just passed it directly as an argument, and now the 'Generate Blueprint' button works perfectly again.</p>
+                </div>
+                <div class="log-entry">
+                    <div class="log-time">[2026-04-10T20:59Z]</div>
+                    <p>I removed the default pre-filled values from the forms because users were just clicking 'Generate' without properly thinking about the inputs. Now the dropdowns start completely empty, and I added a quick validation rule. If you try to build a blueprint without picking all your settings first, it throws an alert to stop you.</p>
                 </div>
             </div>
         </div>
@@ -857,8 +867,16 @@
         btn.addEventListener('click', () => {
             const sectorVal = document.getElementById('sector').value;
             const stageVal = document.getElementById('stage').value;
-            const teamRaw = parseInt(document.getElementById('team').value) || 1;
-            const budgetRaw = parseInt(document.getElementById('budget').value) || 0;
+            const teamRawStr = document.getElementById('team').value;
+            const budgetRawStr = document.getElementById('budget').value;
+
+            if (!sectorVal || !stageVal || !teamRawStr || !budgetRawStr) {
+                alert("Please select and fill all architecture parameters to generate the blueprint.");
+                return;
+            }
+
+            const teamRaw = parseInt(teamRawStr) || 1;
+            const budgetRaw = parseInt(budgetRawStr) || 0;
 
             let teamVal = 'solo';
             let teamLabel = "Solo Founder / 1-2 Devs";
@@ -869,7 +887,7 @@
             if (budgetRaw >= 5000 && budgetRaw <= 50000) budgetVal = 'funded';
             if (budgetRaw > 50000) budgetVal = 'scale';
 
-            generateBlueprint(sectorVal, stageVal, teamVal, budgetVal, teamLabel);
+            generateBlueprint(sectorVal, stageVal, teamVal, budgetVal, teamLabel, teamRaw);
         });
 
         document.getElementById('show-doc-btn').addEventListener('click', () => {
@@ -880,7 +898,7 @@
             }
         });
 
-        function generateBlueprint(sector, stage, team, budget, teamLabel) {
+        function generateBlueprint(sector, stage, team, budget, teamLabel, teamRaw) {
             const data = TECH_MATRICES[sector];
             if (!data) return;
 
